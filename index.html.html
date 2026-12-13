@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>VORTEX AI — Create something brilliant</title>
+<style>
+:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--text:#f4f6ff;--muted:#a4acc5;--purple:#9b7bff;--cyan:#59d7ee;--line:#29314d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#282052 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--purple)}
+.pill{border:1px solid #49416e;border-radius:30px;padding:8px 13px;color:#d9d0ff;font-size:12px}
+main{max-width:1120px;margin:auto;padding:48px 24px 80px}
+.hero{text-align:center;max-width:760px;margin:0 auto 42px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.03;letter-spacing:-2.5px;margin:16px 0}
+.gradient{background:linear-gradient(90deg,#fff,#b9a5ff 55%,#64dff0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;margin:0 auto;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(145deg,rgba(24,31,55,.96),rgba(15,19,35,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0002}
+.card h2{font-size:18px;margin:0 0 7px}.desc{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.5}
+label{display:block;color:#dce1f6;font-size:13px;font-weight:650;margin:13px 0 7px}
+input,textarea,select{width:100%;border:1px solid #343d5d;background:#0b1020;color:var(--text);border-radius:11px;padding:12px 13px;font:inherit;outline:none}
+textarea{min-height:94px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#9876ff,#5bcde9);color:#090b16;margin-top:14px}
+button.secondary{background:#242d49;color:#e8eaff;border:1px solid #3b466b}
+.output{margin-top:15px;background:#090e1c;border:1px dashed #465078;border-radius:12px;padding:14px;min-height:62px;color:#e7eaff;white-space:pre-wrap;line-height:1.55;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{margin-top:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:22px 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-top:28px}.hero{margin-bottom:28px}header{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">VORTEX <span>AI</span></div><div class="pill">FREE CREATOR TOOLKIT · BETA</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Ideas into action</div>
+<h1>Make something<br><span class="gradient">brilliant today.</span></h1>
+<p class="sub">A simple toolkit to help you create prompts, content ideas and social captions. No account. No payment. Start creating for free.</p>
+</section>
+<section class="grid">
+<div class="card">
+<h2>✦ AI Prompt Builder</h2><p class="desc">Turn a rough idea into a clear prompt you can use with an AI assistant.</p>
+<label for="topic">What do you want to create?</label><textarea id="topic" placeholder="Example: a futuristic racing game set in space"></textarea>
+<label for="audience">Who is it for?</label><input id="audience" placeholder="Example: casual gamers">
+<label for="tone">Style</label><select id="tone"><option>Creative and detailed</option><option>Professional</option><option>Funny and energetic</option><option>Simple and beginner-friendly</option><option>Futuristic</option></select>
+<button onclick="makePrompt()">Build my prompt</button><div class="output" id="promptOut">Your finished prompt will appear here.</div>
+<div class="tools"><button class="secondary" onclick="copyText('promptOut')">Copy prompt</button></div>
+</div>
+<div class="card">
+<h2>✦ Content Idea Generator</h2><p class="desc">Get a set of starter ideas for a channel, page or small project.</p>
+<label for="niche">Your topic</label><input id="niche" placeholder="Example: football, gaming, cooking">
+<label for="platform">Platform</label><select id="platform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>A website or blog</option><option>Any platform</option></select>
+<button onclick="makeIdeas()">Generate ideas</button><div class="output" id="ideasOut">Your ideas will appear here.</div>
+<div class="tools"><button class="secondary" onclick="copyText('ideasOut')">Copy ideas</button></div>
+</div>
+<div class="card">
+<h2>✦ Social Caption Helper</h2><p class="desc">Create a caption starter with hashtags for a post.</p>
+<label for="post">Describe your post</label><textarea id="post" placeholder="Example: my new gaming setup"></textarea>
+<label for="captionStyle">Caption vibe</label><select id="captionStyle"><option>Confident</option><option>Funny</option><option>Motivational</option><option>Minimal</option></select>
+<button onclick="makeCaption()">Create caption</button><div class="output" id="captionOut">Your caption will appear here.</div>
+<div class="tools"><button class="secondary" onclick="copyText('captionOut')">Copy caption</button></div>
+</div>
+<div class="card">
+<h2>✦ About VORTEX AI</h2><p class="desc">Our first version is a lightweight creator toolkit designed to work directly in your browser.</p>
+<p style="color:#dce1f6;line-height:1.7;font-size:14px">Use it to organise ideas and build better instructions for AI tools. The generators on this demo use built-in templates; they do not connect to an AI model or send your text to a server.</p>
+<p class="note">Version 1.0 · Free beta · Built for mobile and desktop.</p>
+</div>
+</section>
+<footer>© 2026 VORTEX AI · An independent VORTEX STUDIOS concept. Be thoughtful, create responsibly.</footer>
+</main>
+<script>
+function val(id){return document.getElementById(id).value.trim()}
+function put(id,text){document.getElementById(id).textContent=text}
+function makePrompt(){
+ const topic=val('topic'), audience=val('audience')||'a general audience', tone=val('tone');
+ if(!topic){put('promptOut','Add an idea first, then build your prompt.');return}
+ put('promptOut',`Act as a skilled creative assistant. Help me create: ${topic}.\\n\\nAudience: ${audience}.\\nStyle: ${tone}.\\n\\nGive me a useful, original result. Organise it clearly, include practical details, and avoid vague filler. If important information is missing, state reasonable assumptions before answering.`);
+}
+function makeIdeas(){
+ const n=val('niche'), p=val('platform');
+ if(!n){put('ideasOut','Enter a topic first.');return}
+ const ideas=[
+ `“Beginner's guide to ${n}” — explain the basics in a quick, useful format.`,
+ `“5 things I wish I knew about ${n}” — share practical lessons.`,
+ `“Myth vs fact: ${n}” — correct common misunderstandings.`,
+ `“Can I do ${n} in 7 days?” — document a small challenge safely.`,
+ `“The best tools for ${n}” — compare options honestly.`,
+ `“A common ${n} problem, solved” — make a simple tutorial.`
+ ];
+ put('ideasOut',`Ideas for ${p}: ${n}\\n\\n`+ideas.map((x,i)=>(i+1)+'. '+x).join('\\n\\n'));
+}
+function makeCaption(){
+ const post=val('post'), vibe=val('captionStyle');
+ if(!post){put('captionOut','Describe your post first.');return}
+ const starts={Confident:'New post, new energy.',Funny:'I had to post this. No explanation needed.',Motivational:'Small steps. Big progress.',Minimal:'A moment worth sharing.'};
+ const tag=post.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,3).map(x=>'#'+x).join(' ');
+ put('captionOut',`${starts[vibe]}\\n\\n${post}\\n\\n${tag} #VortexAI`);
+}
+async function copyText(id){
+ const text=document.getElementById(id).textContent;
+ try{await navigator.clipboard.writeText(text);alert('Copied!')}catch(e){alert('Select the text and copy it manually.')}
+}
+</script>
+</body>
+</html>
